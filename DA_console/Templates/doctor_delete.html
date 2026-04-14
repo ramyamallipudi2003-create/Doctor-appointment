@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Doctor</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #0d2b4f;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #cfe6ff;
+        }
+
+        .topbar {
+            padding: 15px 30px;
+            border-bottom: 1px solid #5aa9ff;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .topbar h2 {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .nav-links span {
+            margin-left: 30px;
+            cursor: pointer;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            border-right: 1px solid #5aa9ff;
+            padding: 20px;
+        }
+
+        .sidebar div {
+            padding: 10px 0;
+            border-bottom: 1px solid #244f80;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .delete-box {
+            width: 800px;
+            border: 1px solid #5aa9ff;
+            padding: 20px;
+            text-align: center;
+            height: 500px;
+        }
+
+        .delete-box h3 {
+            margin-top: 0;
+            border-bottom: 1px solid #5aa9ff;
+            padding-bottom: 10px;
+        }
+
+        .warning {
+            margin: 20px 0;
+            font-size: 15px;
+        }
+
+        .profile-box {
+            border: 1px solid #5aa9ff;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            height: 200px ;
+        }
+
+        .profile-img {
+           height: 200px;
+           width: 200px;
+        }
+
+        .btn-group {
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border: 1px solid #5aa9ff;
+            background: transparent;
+            color: #cfe6ff;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+
+        .btn-delete {
+            background-color: #7a1f2b;
+            border: 1px solid #a53c4b;
+            padding: 10px;
+        }
+
+        .bottom-delete {
+            margin-top: 20px;
+            border-top: 1px solid #5aa9ff;
+            padding-top: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <h2>EDIT DOCTOR</h2>
+    <div class="nav-links">
+        <span>DASHBOARD</span>
+        <span>DOCTORS</span>
+        <span>APPOINTMENTS</span>
+        <span>PATIENTS</span>
+        <span>REPORTS</span>
+        <span>ADMIN</span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="sidebar">
+        <div>Main Menu</div>
+        <div>Dashboard</div>
+        <div>Doctors</div>
+        <div>Appointments</div>
+        <div>Patients</div>
+        <div>Reports</div>
+        <div>Settings</div>
+    </div>
+
+    <div class="content" >
+        <div class="delete-box">
+            <h3>DELETE DOCTOR</h3>
+
+            <div class="warning">
+
+            </div>
+
+            <div class="profile-box">
+                <div ><img src="{{doctor.image.url}}" alt="" class="profile-img"></div>
+                <div style="margin-left: 20px;font-size: 20px;">
+                    <strong>{{doctor.Full_Name}}</strong><br>
+                   {{doctor.Primary_Specialization}}<br>
+                    {{doctor.Official_Email}}
+                </div>
+            </div>
+
+            <div class="btn-group">
+               <a href=""> <button class="btn btn-delete"  >DELETE</button></a>
+                <a href="{% url 'doctorList' %}"><button class="btn">CANCEL</button></a>
+            </div>
+
+            <div class="bottom-delete">
+                DELETE DOCTOR
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+{#onclick="alert(' ⚠ Are you sure you want to permanently delete this doctor?')"#}
